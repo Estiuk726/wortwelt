@@ -1,0 +1,62 @@
+import type { MistakeCategory, SkillId } from "./types";
+
+export const SKILL_LABEL: Record<SkillId, string> = {
+  alphabet: "Alphabet & spelling",
+  pronunciation: "Pronunciation",
+  greetings: "Greetings & introductions",
+  numbers: "Numbers",
+  gender: "Noun gender (der/die/das)",
+  plural: "Plural forms",
+  "articles-definite": "Definite articles",
+  "articles-indefinite": "ein / kein",
+  nominative: "Nominative case",
+  accusative: "Accusative case",
+  dative: "Dative case",
+  "two-way-prepositions": "Two-way prepositions",
+  prepositions: "Prepositions",
+  "conjugation-present": "Present-tense conjugation",
+  "sein-haben": "sein & haben",
+  "irregular-verbs": "Stem-changing verbs",
+  "modal-verbs": "Modal verbs",
+  "separable-verbs": "Separable verbs",
+  "reflexive-verbs": "Reflexive verbs",
+  "word-order": "Word order (verb second)",
+  "subordinate-clauses": "Subordinate clauses",
+  conjunctions: "Conjunctions & connectors",
+  questions: "Questions",
+  negation: "Negation (nicht / kein)",
+  pronouns: "Pronouns",
+  possessives: "Possessive articles",
+  "adjective-endings": "Adjective endings",
+  perfekt: "Past tense (Perfekt)",
+  imperative: "Imperative",
+  comparison: "Comparatives & superlatives",
+  "time-expressions": "Time expressions",
+  future: "Future",
+  vocabulary: "Vocabulary",
+  listening: "Listening comprehension",
+  reading: "Reading comprehension",
+  writing: "Writing",
+  speaking: "Speaking",
+};
+
+export const CATEGORY_LABEL: Record<MistakeCategory, string> = {
+  gender: "Gender",
+  plural: "Plural",
+  case: "Case",
+  conjugation: "Verb conjugation",
+  "word-order": "Word order",
+  preposition: "Prepositions",
+  vocabulary: "Vocabulary",
+  spelling: "Spelling",
+  listening: "Listening",
+  construction: "Sentence construction",
+};
+
+/** Skills that count as "grammar topics" for mastery statistics. */
+export const GRAMMAR_SKILLS: SkillId[] = [
+  "gender", "plural", "articles-indefinite", "accusative", "dative", "two-way-prepositions", "prepositions",
+  "conjugation-present", "sein-haben", "irregular-verbs", "modal-verbs", "separable-verbs", "reflexive-verbs",
+  "word-order", "subordinate-clauses", "conjunctions", "questions", "negation", "pronouns", "possessives",
+  "adjective-endings", "perfekt", "imperative", "comparison", "future",
+];

@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Wortwelt tokens: "das Heft", a German school exercise book.
+ * White squared paper (Karopapier) with a blue grid, graphite for text, the teacher's red pen
+ * for corrections and the one key mark on a page, and Textmarker yellow for highlights and the
+ * main action. Articles follow the colours German classrooms use: der blue, die red, das green.
+ */
+:root {
+  --paper: #fcfcfa;
+  --surface: #ffffff;
+  --surface-2: #f1f2f0;
+  --sand: #e8eae6;
+  --ink: #1e2023;
+  --ink-2: #3b3f45;
+  --muted: #5f646b;
+  --line: #d9dfe4;
+  --line-strong: #aeb8c1;
+  --grid: rgba(70, 125, 180, 0.13);
+  --margin: #e0675c;
+  --brand: #1e2023;
+  --brand-ink: #ffffff;
+  --brand-soft: #eceeef;
+  --brand-strong: #000000;
+  --accent: #c7311f; /* red pen */
+  --accent-bright: #de3b26;
+  --accent-soft: #fbe4df;
+  --butter: #ffd21f; /* Textmarker yellow */
+  --butter-soft: #fff2a8;
+  --sage: #4f9467;
+  --sage-soft: #dcefe2;
+  --olive: #6c7560;
+  --dusty: #6f93b0;
+  --rose: #d98c80;
+  --good: #1f7a45;
+  --good-soft: #dcefe2;
+  --bad: #c7311f;
+  --bad-soft: #fbe4df;
+  --warn: #8a5a00;
+  --warn-soft: #fff0c2;
+  --der: #1d56c4;
+  --der-soft: #e1eafb;
+  --die: #b8234f;
+  --die-soft: #f9e0e7;
+  --das: #17804a;
+  --das-soft: #dcf0e3;
+  --pl: #a65f00;
+  --pl-soft: #fbecd2;
+  --nom: #4a5058;
+  --nom-soft: #e7e9eb;
+  --akk: #c2501a;
+  --akk-soft: #fbe6da;
+  --dat: #6a3fb5;
+  --dat-soft: #ebe3f7;
+  --gen: #0f7774;
+  --gen-soft: #d8efed;
+  --focus: #1d56c4;
+  /* illustration inks: Wortel is drawn like a felt-tip doodle in the margin */
+  --fox: #e8662c;
+  --fox-dark: #c24f1b;
+  --fox-cream: #ffffff;
+  --fox-line: #1e2023;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #17181a;
+  --surface: #1f2023;
+  --surface-2: #27292c;
+  --sand: #2e3034;
+  --ink: #ecebe6;
+  --ink-2: #cfcec8;
+  --muted: #9d9f9f;
+  --line: #313438;
+  --line-strong: #4a4e54;
+  --grid: rgba(120, 160, 210, 0.07);
+  --margin: #9c3f37;
+  --brand: #ecebe6;
+  --brand-ink: #17181a;
+  --brand-soft: #2b2d30;
+  --brand-strong: #ffffff;
+  --accent: #ff7a63;
+  --accent-bright: #ff6a4f;
+  --accent-soft: #3d221e;
+  --butter: #ffd21f;
+  --butter-soft: #3a3214;
+  --sage: #6fb788;
+  --sage-soft: #1f3327;
+  --olive: #9aa58b;
+  --dusty: #94b4cc;
+  --rose: #e3a298;
+  --good: #6fcf94;
+  --good-soft: #1d3326;
+  --bad: #ff7a63;
+  --bad-soft: #3d221e;
+  --warn: #f0c45a;
+  --warn-soft: #3a3014;
+  --der: #82aef5;
+  --der-soft: #1c2a42;
+  --die: #f48aa9;
+  --die-soft: #3d1e29;
+  --das: #6fd29a;
+  --das-soft: #1b3426;
+  --pl: #f0b25e;
+  --pl-soft: #3a2b14;
+  --nom: #b7bec4;
+  --nom-soft: #2c3134;
+  --akk: #f39a6d;
+  --akk-soft: #40271b;
+  --dat: #bea3ef;
+  --dat-soft: #2d2440;
+  --gen: #6fd0cb;
+  --gen-soft: #183533;
+  --focus: #82aef5;
+  --fox: #f07a42;
+  --fox-dark: #d0602c;
+  --fox-cream: #f4f2ec;
+  --fox-line: #0f1012;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+  --color-butter: var(--butter);
+  --color-butter-soft: var(--butter-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sand: var(--sand);
+  --color-olive: var(--olive);
+  --color-dusty: var(--dusty);
+  --color-rose: var(--rose);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-der: var(--der);
+  --color-der-soft: var(--der-soft);
+  --color-die: var(--die);
+  --color-die-soft: var(--die-soft);
+  --color-das: var(--das);
+  --color-das-soft: var(--das-soft);
+  --color-pl: var(--pl);
+  --color-pl-soft: var(--pl-soft);
+  --color-nom: var(--nom);
+  --color-nom-soft: var(--nom-soft);
+  --color-akk: var(--akk);
+  --color-akk-soft: var(--akk-soft);
+  --color-dat: var(--dat);
+  --color-dat-soft: var(--dat-soft);
+  --color-gen: var(--gen);
+  --color-gen-soft: var(--gen-soft);
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-de: var(--font-serif), Georgia, serif;
+  --radius-card: 4px;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  /* Karopapier: a 5 mm style grid, drawn with two gradients. */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+}
+
+/* Jost (a Futura revival, Germany 1927) carries the interface. Headings are set heavy and tight. */
+.serif {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+/* German is always set in Literata, a book face, so it never blends into interface text. */
+.de {
+  font-family: var(--font-de);
+  font-optical-sizing: auto;
+}
+
+/* A highlighter swipe, slightly uneven, the way a Textmarker actually lands. */
+.scribble,
+.marker {
+  background-image: linear-gradient(100deg, transparent 0.2em, var(--butter) 0.25em, var(--butter) calc(100% - 0.2em), transparent calc(100% - 0.12em));
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.dark .scribble,
+.dark .marker {
+  background-image: linear-gradient(100deg, transparent 0.2em, rgba(255, 210, 31, 0.38) 0.25em, rgba(255, 210, 31, 0.38) calc(100% - 0.2em), transparent calc(100% - 0.12em));
+}
+
+/* Crossed out in red pen: used for finished items on today's page. */
+.struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* A sheet of plain paper laid on the grid. */
+.sheet {
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--butter);
+  color: #1e2023;
+}
+
+
+.prose-app p + p {
+  margin-top: 0.75rem;
+}
+.prose-app strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+.prose-app ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin: 0.5rem 0;
+}
+.prose-app li + li {
+  margin-top: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
