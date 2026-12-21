@@ -36,6 +36,8 @@ Locally, the SQLite database is created automatically at `DATABASE_PATH` (defaul
 
 ## Put it on the internet for free
 
+`vercel.json` runs the server functions in Frankfurt (`fra1`), next to a Supabase database in eu-central-1. If your database is in another region, change it to the nearest Vercel region.
+
 This puts Wortwelt online at an address like `https://wortwelt-yourname.vercel.app` that you can open from any phone or computer. It uses three free services:
 
 - **GitHub** keeps a copy of the code.
