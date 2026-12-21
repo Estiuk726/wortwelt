@@ -278,3 +278,13 @@ body {
 .scrollbar-thin {
   scrollbar-width: thin;
 }
+
+/* Theme switch: the new theme spreads out as a circle; the scripted animation in useTheme drives it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { Home, Highlighter, BookOpen, Dumbbell, Library, Headphones, MessageCircle, BarChart3, Settings, Flame, Moon, Sun, LogOut, MoreHorizontal, X } from "lucide-react";
 import { cx, api } from "@/lib/client/api";
 import { useLearner } from "./learner";
@@ -33,11 +34,33 @@ export function Logo({ onDark = false }: { onDark?: boolean }) {
 export function useTheme() {
   const [dark, setDark] = useState(false);
   useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
-  const toggle = () => {
-    const next = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("wortwelt-theme", next ? "dark" : "light");
-    setDark(next);
+  /** Switches theme. Night falls (or day breaks) as a circle spreading out from the control that was pressed. */
+  const toggle = (from?: Element | null) => {
+    const root = document.documentElement;
+    const next = !root.classList.contains("dark");
+    const apply = () => {
+      root.classList.toggle("dark", next);
+      localStorage.setItem("wortwelt-theme", next ? "dark" : "light");
+      setDark(next);
+    };
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+    const el = from ?? (document.activeElement !== document.body ? document.activeElement : null);
+    const box = el?.getBoundingClientRect();
+    const x = box ? box.left + box.width / 2 : innerWidth - 48;
+    const y = box ? box.top + box.height / 2 : 48;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.dataset.themeShift = next ? "dusk" : "dawn";
+    const t = document.startViewTransition(() => flushSync(apply));
+    t.ready.then(() => {
+      const ease = "cubic-bezier(.6,0,.3,1)";
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 900, easing: ease, pseudoElement: "::view-transition-new(root)" });
+      // The page being left fades like the light at dusk, or brightens like dawn, while the new one spreads over it.
+      root.animate(
+        { filter: next ? ["none", "brightness(.72) saturate(.7) sepia(.25) hue-rotate(-12deg)"] : ["none", "brightness(1.15) saturate(1.15) sepia(.2)"] },
+        { duration: 900, easing: ease, pseudoElement: "::view-transition-old(root)" },
+      );
+    });
+    t.finished.finally(() => delete root.dataset.themeShift);
   };
   return { dark, toggle };
 }
@@ -120,7 +143,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="grid size-7 shrink-0 place-items-center rounded-full border-[1.5px] border-current text-xs font-bold">{state?.user.name.slice(0, 1).toUpperCase()}</span>
               <span className="truncate">{state?.user.name}</span>
             </Link>
-            <button onClick={toggle} className="rounded-[3px] p-2 opacity-70 hover:bg-[#1e2023]/8 hover:opacity-100 dark:hover:bg-white/8" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
+            <button onClick={(e) => toggle(e.currentTarget)} className="rounded-[3px] p-2 opacity-70 hover:bg-[#1e2023]/8 hover:opacity-100 dark:hover:bg-white/8" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
               {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </button>
             <button onClick={logout} className="rounded-[3px] p-2 opacity-70 hover:bg-[#1e2023]/8 hover:opacity-100 dark:hover:bg-white/8" aria-label="Log out">
@@ -181,7 +204,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Icon className="size-4 text-brand" aria-hidden /> {label}
                 </Link>
               ))}
-              <button onClick={toggle} className="flex items-center gap-2 rounded-[3px] border-[1.5px] border-line-strong px-3 py-3 text-sm">
+              <button onClick={(e) => toggle(e.currentTarget)} className="flex items-center gap-2 rounded-[3px] border-[1.5px] border-line-strong px-3 py-3 text-sm">
                 {dark ? <Sun className="size-4 text-brand" /> : <Moon className="size-4 text-brand" />} {dark ? "Light mode" : "Dark mode"}
               </button>
               <button onClick={logout} className="flex items-center gap-2 rounded-[3px] border-[1.5px] border-line-strong px-3 py-3 text-sm">
