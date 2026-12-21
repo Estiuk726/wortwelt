@@ -80,6 +80,8 @@ If the browser upload gives you trouble, [GitHub Desktop](https://desktop.github
 
 You don't need to create any tables. Wortwelt creates them the first time it runs.
 
+**Using Neon instead of Supabase.** Any PostgreSQL database works. [Neon](https://neon.tech) is also free, and it's a good choice if your Supabase plan is full. Sign up, create a project in the region **AWS US East (N. Virginia)**, which is close to Vercel's default region, and click **Connect**. Turn on **Connection pooling** and copy the connection string. That string is your `DATABASE_URL`. Neon doesn't pause your project the way Supabase does; an idle database just takes a second to wake up.
+
 ### Step 3: Put the app online with Vercel
 
 1. Go to [vercel.com](https://vercel.com), click **Sign Up**, choose the free **Hobby** plan and **Continue with GitHub**.

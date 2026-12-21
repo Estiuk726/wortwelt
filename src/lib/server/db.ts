@@ -336,6 +336,7 @@ async function openPostgres(): Promise<Db> {
   const sslOff = process.env.DATABASE_SSL === "disable" || url.searchParams.get("sslmode") === "disable";
   // node-postgres reads sslmode from the URL more strictly than most hosts expect, so TLS is set here instead.
   url.searchParams.delete("sslmode");
+  url.searchParams.delete("channel_binding");
   const pool = new pg.Pool({
     connectionString: url.toString(),
     ssl: local || sslOff ? false : { rejectUnauthorized: false },
