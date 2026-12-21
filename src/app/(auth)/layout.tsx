@@ -1,12 +1,16 @@
 import { Suspense } from "react";
 import { BrandLink, InterlinearSentence } from "@/components/brand";
 import { Wortel } from "@/components/wortel";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1fr]">
       <div className="relative flex flex-col py-8 pl-12 pr-6 before:pointer-events-none before:absolute before:inset-y-0 before:left-6 before:w-[1.5px] before:bg-[var(--margin)] sm:pl-16 sm:pr-12">
-        <BrandLink />
+        <div className="flex items-center justify-between gap-4">
+          <BrandLink />
+          <ThemeToggle />
+        </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <Suspense>{children}</Suspense>
         </div>

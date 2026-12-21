@@ -8,6 +8,7 @@ import { WFW_SENTENCES } from "@/content/wortfuerwort";
 import { BrandLink } from "@/components/brand";
 import { Wortel } from "@/components/wortel";
 import { Vignette, UNIT_ART } from "@/components/illustrations";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const dynamic = "force-dynamic";
 
@@ -24,13 +25,14 @@ export default async function Landing() {
   return (
     <div className="relative min-h-dvh before:pointer-events-none before:absolute before:inset-y-0 before:left-5 before:w-[1.5px] before:bg-[var(--margin)] sm:before:left-10">
       <div className="mx-auto max-w-6xl py-7 pl-10 pr-6 sm:pl-20 sm:pr-10">
-        <header className="flex items-center justify-between">
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-4">
           <BrandLink />
           <nav className="flex items-center gap-2 text-[15px]">
-            <Link href="/login" className="px-3 py-2 font-semibold underline-offset-4 hover:underline">
+            <ThemeToggle />
+            <Link href="/login" className="whitespace-nowrap px-3 py-2 font-semibold underline-offset-4 hover:underline">
               Log in
             </Link>
-            <Link href="/register" className="rounded-[3px] border-[1.5px] border-[#1e2023] bg-butter px-4 py-2 font-semibold text-[#1e2023] hover:bg-[#ffdd55]">
+            <Link href="/register" className="rounded-[3px] border-[1.5px] border-[#1e2023] bg-butter whitespace-nowrap px-4 py-2 font-semibold text-[#1e2023] hover:bg-[#ffdd55]">
               Create an account
             </Link>
           </nav>
