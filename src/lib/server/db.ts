@@ -346,7 +346,7 @@ async function openPostgres(): Promise<Db> {
     connectionTimeoutMillis: 10_000,
   });
   const d = pgDb(pool, pool);
-  const ready = await d.get<{ t: string | null }>("SELECT to_regclass('public.completions') AS t");
+  const ready = await d.get<{ t: string | null }>("SELECT to_regclass('completions') AS t");
   if (!ready?.t) {
     // Several cold starts can arrive at once; a transaction-scoped lock lets exactly one create the tables.
     await d.tx(async (t) => {
