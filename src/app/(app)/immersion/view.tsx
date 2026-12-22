@@ -24,7 +24,7 @@ function Row({ href, title, meta, done, level }: { href: string; title: string; 
 
 function Block({ icon, title, desc, children, href, cta }: { icon: ReactNode; title: string; desc: string; children?: ReactNode; href?: string; cta?: string }) {
   return (
-    <section>
+    <section className="min-w-0">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="shrink-0">{icon}</span>

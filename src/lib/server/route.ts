@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { DB_UNAVAILABLE, isDbUnavailable } from "./db-errors";
 import { HttpError, requireUser, type SessionUser } from "./auth";
 
 /** Wraps a route handler: parses JSON with zod, maps errors to clean JSON responses. */
@@ -12,6 +13,7 @@ export function errorResponse(err: unknown) {
   if (err instanceof HttpError) return json({ error: err.message, ...(err.status === 503 ? { configured: false } : {}) }, err.status);
   if (err instanceof z.ZodError) return json({ error: err.issues[0]?.message ?? "Invalid input." }, 400);
   console.error(err);
+  if (isDbUnavailable(err)) return json({ error: DB_UNAVAILABLE }, 503);
   return json({ error: "Something went wrong on the server. Please try again." }, 500);
 }
 

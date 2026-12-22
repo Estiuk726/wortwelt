@@ -345,6 +345,8 @@ async function openPostgres(): Promise<Db> {
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 10_000,
   });
+  // An idle connection can be dropped at any time (restart, pause). The pool replaces it; without a listener it is an uncaught exception.
+  pool.on("error", (e) => console.error("[wortwelt] idle database connection lost:", e.message));
   const d = pgDb(pool, pool);
   const ready = await d.get<{ t: string | null }>("SELECT to_regclass('completions') AS t");
   if (!ready?.t) {
